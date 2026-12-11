@@ -1,29 +1,85 @@
 @font-face {
-    font-family: 'Gilroy';
-    src: url('../fonts/Gilroy-Regular.eot');
-    src: local('Gilroy Regular'), local('Gilroy-Regular'),
-    url('../fonts/Gilroy-Regular.eot?#iefix') format('embedded-opentype'),
-    url('../fonts/Gilroy-Regular.woff2') format('woff2'),
-    url('../fonts/Gilroy-Regular.woff') format('woff'),
-    url('../fonts/Gilroy-Regular.ttf') format('truetype');
-    font-weight: normal;
+    font-family: 'Yabloko';
+    src: url('../fonts/Yabloko.woff2') format('woff2'),
+    url('../fonts/Yabloko.woff') format('woff'),
+    url('../fonts/Yabloko.otf') format('opentype');
+    font-weight: 400;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
-    font-family: 'Gilroy';
-    src: url('../fonts/Gilroy-Bold.eot');
-    src: local('Gilroy Bold'), local('Gilroy-Bold'),
-    url('../fonts/Gilroy-Bold.eot?#iefix') format('embedded-opentype'),
-    url('../fonts/Gilroy-Bold.woff2') format('woff2'),
-    url('../fonts/Gilroy-Bold.woff') format('woff'),
-    url('../fonts/Gilroy-Bold.ttf') format('truetype');
-    font-weight: bold;
+    font-family: 'Yabloko';
+    src: url('../fonts/YablokoItalic.woff2') format('woff2'),
+    url('../fonts/YablokoItalic.woff') format('woff'),
+    url('../fonts/YablokoItalic.otf') format('opentype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Yabloko';
+    src: url('../fonts/YablokoMedium.woff2') format('woff2'),
+    url('../fonts/YablokoMedium.woff') format('woff'),
+    url('../fonts/YablokoMedium.otf') format('opentype');
+    font-weight: 500;
     font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Yabloko';
+    src: url('../fonts/YablokoMediumItalic.woff2') format('woff2'),
+    url('../fonts/YablokoMediumItalic.woff') format('woff'),
+    url('../fonts/YablokoMediumItalic.otf') format('opentype');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Yabloko';
+    src: url('../fonts/YablokoBold.woff2') format('woff2'),
+    url('../fonts/YablokoBold.woff') format('woff'),
+    url('../fonts/YablokoBold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Yabloko';
+    src: url('../fonts/YablokoBoldItalic.woff2') format('woff2'),
+    url('../fonts/YablokoBoldItalic.woff') format('woff'),
+    url('../fonts/YablokoBoldItalic.otf') format('opentype');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Yabloko';
+    src: url('../fonts/YablokoBlack.woff2') format('woff2'),
+    url('../fonts/YablokoBlack.woff') format('woff'),
+    url('../fonts/YablokoBlack.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Yabloko';
+    src: url('../fonts/YablokoBlackItalic.woff2') format('woff2'),
+    url('../fonts/YablokoBlackItalic.woff') format('woff'),
+    url('../fonts/YablokoBlackItalic.otf') format('opentype');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
 }
 
 * {
-    font-family: 'Gilroy', sans-serif;
+    font-family: 'Yabloko', sans-serif;
 }
 .border-grey {
     border-color: #e4e6e9;
