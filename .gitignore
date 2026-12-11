@@ -24,10 +24,10 @@ HELP.md
 
 ### NetBeans ###
 */nbproject/private/
-*/nbbuild/
-*/dist/
-*/nbdist/
-*/.nb-gradle/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
 */build/
 nb-configuration.xml
 nbactions.xml
@@ -35,3 +35,10 @@ nbactions.xml
 ### VS Code ###
 .vscode/
 /target/
+
+### Служебные скрипты проверки вёрстки ###
+/_check*.py
+/_edit_*.py
+/_fix_*.py
+/_rm_*.py
+/_tools/
