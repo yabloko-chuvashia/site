@@ -81,6 +81,33 @@
 * {
     font-family: 'Yabloko', sans-serif;
 }
+
+/* ---------- Каркас страницы ----------
+   Футер прижат к низу вьюпорта, а центральная область тянется на всё
+   свободное место. Без этого при малом количестве контента под футером
+   оставалась белая полоса фона body. */
+/* селектор html body задан намеренно: bootstrap.min.css подключается после
+   main.css и его правило body { font-family: ... } иначе перебивает шрифт */
+html body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: 'Yabloko', sans-serif;
+}
+body > footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+/* persons.html: вся разметка завёрнута в один внешний div */
+body.body > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+body.body > div > div:last-child {
+    margin-top: auto;
+}
 .border-grey {
     border-color: #e4e6e9;
 }
@@ -138,20 +165,8 @@ input[type="search"]:focus {
 .social-web-link.vk {
     background-color: #507299 !important;
 }
-.social-web-link.fb {
-    background-color: #3b5998 !important;
-}
-.social-web-link.tw {
-    background-color: #3cc6ee !important;
-}
-.social-web-link.ok {
-    background-color: #ee8208 !important;
-}
 .social-web-link.yt {
     background-color: #ff1111 !important;
-}
-.social-web-link.in {
-    background-color: #ffc562 !important;
 }
 .social-web-link.tg {
     background-color: #2ca5e0 !important;
@@ -169,4 +184,794 @@ input[type="search"]:focus {
 
 p {
     font-size: 16px;
+}
+
+
+/* ---------- Список петиций ---------- */
+.petition-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.petition-card {
+    position: relative;
+    background-color: #f5f6f7;
+    border: 1px solid #e4e6e9;
+    border-left: 4px solid #9aa3ab;
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin: 0;
+    transform: none;
+    transition: none;
+}
+/* Активная петиция: идёт сбор подписей */
+.petition-card--open {
+    border-left-color: #4aa147;
+}
+/* Закрытая петиция: подписи собраны, история закрыта */
+.petition-card--closed {
+    border-left-color: #9aa3ab;
+}
+.petition-status {
+    display: inline-block;
+    background-color: #9aa3ab;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    padding: 4px 10px;
+    border-radius: 3px;
+}
+.petition-status--open {
+    background-color: #4aa147;
+}
+.petition-status--closed {
+    background-color: #767c83;
+}
+.petition-date {
+    font-size: 13px;
+    white-space: nowrap;
+}
+.petition-title {
+    line-height: 1.25;
+    text-decoration: none;
+}
+/* Наведение меняет только цвет и подчёркивание — карточка не сдвигается */
+.petition-title:hover,
+.petition-title:focus {
+    color: #1c6b1a !important;
+    text-decoration: underline;
+}
+.petition-card--closed .petition-title:hover,
+.petition-card--closed .petition-title:focus {
+    color: #41474e !important;
+}
+.petition-announce {
+    font-size: 15px;
+    line-height: 1.5;
+}
+.petition-meta {
+    font-size: 13px;
+}
+.petition-btn {
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.4;
+    border-radius: 4px;
+    transform: none;
+    transition: background-color .15s ease-in-out;
+}
+/* Закрытая петиция — нейтральная кнопка «ЧИТАТЬ» */
+.petition-btn--closed,
+.petition-btn--closed:hover,
+.petition-btn--closed:focus,
+.petition-btn--closed:active {
+    background-color: #6b7178 !important;
+    border-color: #6b7178 !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+.petition-btn--closed:hover {
+    background-color: #565c63 !important;
+}
+/* Активная петиция — зелёная кнопка «ПОДПИСАТЬ» */
+.petition-btn--open,
+.petition-btn--open:hover,
+.petition-btn--open:focus,
+.petition-btn--open:active {
+    background-color: #4aa147 !important;
+    border-color: #4aa147 !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+.petition-btn--open:hover {
+    background-color: #32882f !important;
+}
+@media (max-width: 575.98px) {
+    .petition-card {
+        padding: 16px 14px;
+    }
+    .petition-date {
+        white-space: normal;
+    }
+}
+
+/* ---------- Избирательные программы ---------- */
+
+/* Список кампаний. Карточки не двигаются при наведении: transform и
+   transition зафиксированы, hover меняет только цвет текста. */
+.program-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.program-card {
+    position: relative;
+    background-color: #f5f6f7;
+    border: 1px solid #e4e6e9;
+    border-left: 4px solid #e4e6e9;
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin: 0;
+    transform: none;
+    transition: none;
+}
+/* Текущая кампания — фирменный зелёный */
+.program-card--current {
+    border-left-color: #13af4b;
+}
+/* Завершённая кампания — нейтральный серый */
+.program-card--archive {
+    border-left-color: #c2c6cb;
+}
+.program-year {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    color: #fff;
+    background-color: #939598;
+}
+.program-year--current {
+    background-color: #13af4b;
+}
+.program-year--archive {
+    background-color: #939598;
+}
+.program-date {
+    font-size: 13px;
+    white-space: nowrap;
+}
+.program-title {
+    line-height: 1.25;
+    text-decoration: none;
+}
+.program-title:hover,
+.program-title:focus {
+    color: #0d8a3a !important;
+    text-decoration: underline;
+}
+.program-card--archive .program-title:hover,
+.program-card--archive .program-title:focus {
+    color: #41474e !important;
+}
+.program-announce {
+    font-size: 15px;
+    line-height: 1.5;
+}
+.program-meta {
+    font-size: 13px;
+}
+.program-btn {
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.4;
+    border-radius: 4px;
+    transform: none;
+    transition: background-color .15s ease-in-out;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+.program-btn--current,
+.program-btn--current:focus,
+.program-btn--current:active {
+    background-color: #13af4b !important;
+    border-color: #13af4b !important;
+}
+.program-btn--current:hover {
+    background-color: #0f8f3d !important;
+}
+.program-btn--archive,
+.program-btn--archive:focus,
+.program-btn--archive:active {
+    background-color: #6b7178 !important;
+    border-color: #6b7178 !important;
+}
+.program-btn--archive:hover {
+    background-color: #565c63 !important;
+}
+
+/* ---------- Страница отдельной программы ---------- */
+.program-back {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    color: #4aa147;
+    text-decoration: none;
+}
+.program-back:hover,
+.program-back:focus {
+    color: #0d8a3a;
+    text-decoration: underline;
+}
+/* Двухколоночная раскладка: слева карточка кампании, справа текст.
+   На узких экранах колонки складываются в одну. */
+.program-doc {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+.program-aside {
+    background-color: #f5f6f7;
+    border: 1px solid #e4e6e9;
+    border-left: 4px solid #13af4b;
+    border-radius: 6px;
+    padding: 18px 20px;
+    position: sticky;
+    top: 20px;
+}
+.program-aside__row + .program-aside__row {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #e4e6e9;
+}
+.program-aside__label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: #87898b;
+    margin-bottom: 4px;
+}
+.program-aside__value {
+    display: block;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #282c31;
+}
+.program-body {
+    min-width: 0;
+}
+.program-lead {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #282c31;
+    margin-bottom: 26px;
+}
+/* Лозунг кампании */
+.program-quote {
+    border-left: 4px solid #13af4b;
+    background-color: #f0f8f3;
+    border-radius: 0 6px 6px 0;
+    padding: 18px 22px;
+    margin-bottom: 26px;
+}
+.program-quote p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #0d7a37;
+}
+.program-quote span {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #6b7178;
+}
+.program-section + .program-section {
+    margin-top: 28px;
+}
+.program-section h3 {
+    font-size: 19px;
+    font-weight: bold;
+    color: #282c31;
+    margin-bottom: 12px;
+}
+.program-points {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+.program-points li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #282c31;
+}
+.program-points li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background-color: #13af4b;
+}
+.program-card--archive .program-points li::before {
+    background-color: #939598;
+}
+@media (max-width: 991.98px) {
+    .program-doc {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+    .program-aside {
+        position: static;
+        order: 2;
+    }
+    .program-body {
+        order: 1;
+    }
+}
+@media (max-width: 575.98px) {
+    .program-card {
+        padding: 16px 14px;
+    }
+    .program-date {
+        white-space: normal;
+    }
+    .program-quote p {
+        font-size: 17px;
+    }
+}
+
+/* ============================================================
+   КАМПАНИЯ: кандидаты и агитационные материалы
+   ============================================================ */
+
+/* Сетка кандидатов: две колонки на десктопе, одна на мобильном */
+.candidate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 0 0 34px;
+    padding: 0;
+    list-style: none;
+}
+/* Соотношение карточки: портрет 3:4 + текст под ним.
+   Пропорции задаёт .candidate-photo, высота текста переменная. */
+.candidate-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #f5f6f7;
+    border: 1px solid #e4e6e9;
+    border-left: 4px solid #13af4b;
+    border-radius: 6px;
+    overflow: hidden;
+    transform: none;
+    transition: none;
+}
+.candidate-card--archive {
+    border-left-color: #c2c6cb;
+}
+/* Фото: фиксированная пропорция 3:4, object-fit: cover — карточки
+   в одной сетке всегда одинаковой высоты */
+.candidate-photo {
+    margin: 0;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: #e4e6e9;
+    overflow: hidden;
+}
+.candidate-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+/* Плашка округа поверх фото */
+.candidate-district {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background-color: rgba(11, 12, 14, .82);
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: .4px;
+    padding: 6px 12px;
+    border-radius: 0 4px 0 0;
+}
+/* Текстовая часть карточки */
+.candidate-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 16px 18px 18px;
+}
+.candidate-name {
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.25;
+    color: #282c31;
+    margin: 0 0 4px;
+}
+.candidate-role {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #6b7178;
+    margin: 0 0 12px;
+}
+.candidate-facts {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+}
+.candidate-facts li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #282c31;
+}
+.candidate-facts li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background-color: #13af4b;
+}
+.candidate-card--archive .candidate-facts li::before {
+    background-color: #939598;
+}
+/* Кнопка прижата к низу карточки — в сетке кнопки на одной линии */
+.candidate-more {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 14px;
+    font-weight: bold;
+    color: #13af4b;
+    text-decoration: none;
+}
+.candidate-more:hover,
+.candidate-more:focus {
+    color: #0d8a3a;
+    text-decoration: underline;
+}
+.candidate-card--archive .candidate-more {
+    color: #6b7178;
+}
+
+/* ---------- Галерея агитационных материалов ---------- */
+.agitation-block {
+    margin-top: 34px;
+}
+.agitation-title {
+    font-size: 19px;
+    font-weight: bold;
+    color: #282c31;
+    margin: 0 0 6px;
+}
+.agitation-note {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #6b7178;
+    margin: 0 0 18px;
+}
+.agitation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.agitation-item {
+    display: flex;
+    flex-direction: column;
+    background-color: #f5f6f7;
+    border: 1px solid #e4e6e9;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0;
+}
+/* Превью материала: все карточки одной высоты */
+.agitation-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #e4e6e9;
+    overflow: hidden;
+}
+.agitation-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+.agitation-caption {
+    padding: 10px 12px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.35;
+    color: #282c31;
+}
+.agitation-caption span {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: normal;
+    color: #87898b;
+}
+/* Плашка формата поверх превью: «А4 · книжная», «16:9», «3:4».
+   Превью клипается по 4:3, а материалы бывают книжные и альбомные —
+   плашка говорит, какой формат у оригинала, не ломая сетку. */
+.agitation-thumb {
+    position: relative;
+}
+.agitation-format {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background-color: rgba(11, 12, 14, .82);
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: .4px;
+    padding: 4px 9px;
+    border-radius: 0 4px 0 0;
+}
+
+@media (max-width: 991.98px) {
+    .agitation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 767.98px) {
+    .candidate-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+}
+@media (max-width: 575.98px) {
+    .agitation-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .candidate-body {
+        padding: 14px 14px 16px;
+    }
+}
+
+/* ============================================================
+   О ПАРТИИ: руководство и структура
+   ============================================================ */
+
+.party-section {
+    margin-bottom: 34px;
+}
+.party-section__title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: #87898b;
+    margin: 0 0 16px;
+}
+.party-section__title::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background-color: #e4e6e9;
+}
+
+/* Карточка председателя — крупная, с акцентом */
+.party-leader {
+    display: grid;
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: center;
+    background-color: #f5f6f7;
+    border: 1px solid #e4e6e9;
+    border-left: 4px solid #13af4b;
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin-bottom: 34px;
+}
+.party-leader__photo {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #e4e6e9;
+}
+.party-leader__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+}
+.party-leader__label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: #13af4b;
+    margin-bottom: 6px;
+}
+.party-leader__name {
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #282c31;
+    margin: 0 0 6px;
+}
+.party-leader__role {
+    font-size: 14px;
+    line-height: 1.45;
+    color: #6b7178;
+    margin: 0;
+}
+
+/* Сетка персон: без фото — аккуратные плитки с инициалами */
+.person-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.person-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: #f5f6f7;
+    border: 1px solid #e4e6e9;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin: 0;
+}
+/* Аватар-монограмма: детерминированный цвет задаётся классом p1…p6 */
+.person-avatar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    background-color: #87898b;
+}
+.person-avatar--1 { background-color: #13af4b; }
+.person-avatar--2 { background-color: #2f6f8f; }
+.person-avatar--3 { background-color: #8a6d3b; }
+.person-avatar--4 { background-color: #6b7178; }
+.person-avatar--5 { background-color: #a4432f; }
+.person-avatar--6 { background-color: #4a5d7a; }
+.person-body {
+    min-width: 0;
+}
+.person-name {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #282c31;
+    text-decoration: none;
+}
+a.person-name:hover,
+a.person-name:focus {
+    color: #0d8a3a;
+    text-decoration: underline;
+}
+.person-note {
+    display: block;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #87898b;
+    margin-top: 2px;
+}
+
+/* Таблица местных отделений */
+.party-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #f5f6f7;
+    border: 1px solid #e4e6e9;
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 15px;
+}
+.party-table th,
+.party-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e4e6e9;
+    color: #282c31;
+}
+.party-table tr:last-child th,
+.party-table tr:last-child td {
+    border-bottom: 0;
+}
+.party-table th {
+    font-weight: bold;
+    background-color: #eceef0;
+    width: 55%;
+}
+.party-table td {
+    color: #4a4f55;
+}
+
+@media (max-width: 767.98px) {
+    .candidate-grid,
+    .person-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .party-leader {
+        grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px;
+    }
+    .party-leader__name {
+        font-size: 19px;
+    }
+}
+@media (max-width: 575.98px) {
+    .party-leader {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+    }
+    .party-leader__photo {
+        width: 130px;
+        margin: 0 auto;
+    }
+    .party-table th,
+    .party-table td {
+        display: block;
+        width: 100%;
+        border-bottom: 0;
+    }
+    .party-table tr {
+        display: block;
+        border-bottom: 1px solid #e4e6e9;
+    }
+    .party-table tr:last-child {
+        border-bottom: 0;
+    }
+    .party-table th {
+        background-color: transparent;
+        padding-bottom: 2px;
+    }
+    .party-table td {
+        padding-top: 2px;
+        color: #87898b;
+    }
 }

@@ -7,93 +7,300 @@
     <link rel="stylesheet" type="text/css" href="css/main.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <title>Яблоко - Чувашия</title>
+    <title>О партии - Яблоко - Чувашия</title>
 
+    <!-- Оформление в духе pers.html: тёмная плашка сверху (название отделения,
+         пояснение, цифры и короткая визитка председателя), ниже — узкая
+         колонка «СВЯЗАТЬСЯ» слева и текст по центру. Никаких карточек
+         и рамок: разделы отделяются тонкой линией. -->
     <style>
 
-        .container-two {
+        /* Строка человека: круглый аватар слева, имя и должность справа.
+           Разделитель — та же тонкая линия, что в pers.html между абзацами. */
+        .ppl-row {
             display: flex;
-            flex-direction: row;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid #e4e6e9;
+        }
+        .ppl-row:last-child {
+            border-bottom: 0;
         }
 
-
-        .container-three {
+        /* Аватар повторяет подачу портрета в pers.html: круг, серая
+           обводка border-5, объект по центру. Без фото — инициалы. */
+        .ppl-avatar {
+            flex: 0 0 auto;
             display: flex;
-            flex-direction: row;
-            margin-top: -16px;
+            align-items: center;
+            justify-content: center;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: 4px solid #e4e6e9;
+            background-color: #eceef0;
+            color: #4a4f55;
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: .5px;
+            overflow: hidden;
+        }
+        .ppl-avatar img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 50%;
         }
 
-
-        .names {
-            border: thin solid currentColor;
-            background: #dcdcdc;
-            padding-left: 5px;
-            padding-top: 5px;
-            padding-bottom: 5px;
-            padding-right: 100px;
+        .ppl-name {
+            margin: 0;
+            font-size: 17px;
+            font-weight: bold;
+            line-height: 1.25;
+            color: #282c31;
+        }
+        .ppl-name a {
+            color: #282c31;
+            text-decoration: none;
+        }
+        .ppl-name a:hover {
+            color: #4aa147;
+            text-decoration: underline;
+        }
+        .ppl-role {
+            margin: 2px 0 0;
+            font-size: 14px;
+            line-height: 1.35;
+            color: #87898b;
         }
 
-        .names-2 {
-            border: thin solid currentColor;
-            padding-left: 5px;
-            padding-top: 5px;
-            padding-bottom: 5px;
-            padding-right: 50px;
-
+        /* Заголовок раздела — как подписи «СВЯЗАТЬСЯ» в pers.html:
+           мелкий жирный капс, но крупнее и с линией-продолжением. */
+        .ppl-section {
+            margin-top: 34px;
+        }
+        .ppl-section:first-of-type {
+            margin-top: 0;
+        }
+        .ppl-title {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin: 0 0 6px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            color: #87898b;
+        }
+        .ppl-title::after {
+            content: "";
+            flex: 1 1 auto;
+            height: 1px;
+            background-color: #e4e6e9;
         }
 
-        .names-3 {
-            border: thin solid currentColor;
-            padding-left: 5px;
-            padding-top: 5px;
-            padding-bottom: 5px;
-            padding-right: 123px;
+        /* Шапка страницы: вместо портрета во весь экран — название
+           отделения, короткое пояснение и три цифры по составу. */
+        .org-kicker {
+            margin: 0 0 6px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #4aa147;
         }
-
-        #container-fluid-2 {
-            margin-top: 60px;
+        .org-title {
+            margin: 0;
+            font-size: 46px;
+            line-height: 1.05;
+            font-weight: bold;
+            color: #fff;
         }
-
-        .list {
-            margin-top: -15px;
+        .org-lead {
+            max-width: 720px;
+            margin: 14px 0 0;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #9a9ea3;
         }
-
-        .surname {
-            margin-left: -15px;
+        /* Визитка председателя — одна строка, а не половина экрана. */
+        .org-chair {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+            padding: 14px 18px;
+            border: 1px solid #2a2d31;
+            border-radius: 14px;
+            background: #15171a;
         }
-
-        .surname:hover {
+        .org-chair__photo {
+            flex: 0 0 auto;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 2px solid #4aa147;
+            object-fit: cover;
+            object-position: center 20%;
+        }
+        .org-chair__label {
+            margin: 0;
+            font-size: 11px;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            color: #87898b;
+        }
+        .org-chair__name {
+            margin: 2px 0 0;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .org-chair__text {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .org-chair__link {
+            display: inline-block;
+            margin-top: 4px;
+            margin-left: auto;
+            font-size: 14px;
+            font-weight: bold;
+            color: #4aa147;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .org-chair__link:hover {
             text-decoration: underline;
         }
 
-        .container {
-            display: flex;
-            flex-direction: column;
-            padding-top: 30px;
-
+        /* Лид под заголовком раздела и подзаголовок «Состав бюро». */
+        .ppl-lead {
+            margin: 0 0 4px;
+            font-size: 15px;
+            line-height: 1.55;
+            color: #4a4f55;
+        }
+        .ppl-sub {
+            margin: 0 0 4px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #282c31;
         }
 
-        table {
-            border: 1px solid black;
+        /* Карточки о работе Бюро — макеты карусели 2026 (4:5) сеткой по три
+           в ряд, то есть двумя рядами. Подписей нет: карточки читаются как
+           изображения, клик открывает полный размер в новой вкладке. */
+        .byuro-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin: 20px 0 30px;
+        }
+        .byuro-item {
+            display: block;
+            overflow: hidden;
+            border: 1px solid #e4e6e9;
+            border-radius: 12px;
+            background: #fff;
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+        .byuro-item:hover {
+            border-color: #4aa147;
+            box-shadow: 0 6px 18px rgba(19, 175, 75, .13);
+        }
+        .byuro-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #eceef0;
         }
 
-        td {
-            padding: 5px;
-            border: 1px solid black;
+        /* Состав бюро в две колонки: строки людей делят пополам ширину
+           центральной колонки, разделители — те же тонкие линии. */
+        .ppl-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 28px;
         }
-        th {
-            padding: 5px;
-            border: 1px solid black;
-        }
-
-        .chapter-row {
-            background-color: #dcdcdc;
-        }
-        .chapter-cell {
-            font-stretch: normal;
-            font-weight: normal;
+        .ppl-grid .ppl-row {
+            border-bottom: 1px solid #e4e6e9;
         }
 
+        @media (max-width: 575.98px) {
+            .org-title {
+                font-size: 32px;
+            }
+            .org-lead {
+                margin-top: 10px;
+                font-size: 14px;
+                line-height: 1.4;
+            }
+            /* Визитка остаётся в одну строку: фото, имя, ссылка под именем. */
+            .org-chair {
+                gap: 12px;
+                padding: 12px 14px;
+                margin-bottom: 20px;
+            }
+            .org-chair__photo {
+                width: 44px;
+                height: 44px;
+            }
+            .org-chair__name {
+                font-size: 14px;
+            }
+            .org-chair__label {
+                font-size: 10px;
+            }
+            .org-chair__link {
+                display: block;
+                margin: 6px 0 0;
+                font-size: 13px;
+            }
+            .ppl-avatar {
+                width: 56px;
+                height: 56px;
+                border-width: 3px;
+                font-size: 16px;
+            }
+            .ppl-name {
+                font-size: 15px;
+            }
+            .ppl-role {
+                font-size: 13px;
+            }
+        }
+
+
+        @media (max-width: 767.98px) {
+            /* На узких экранах и состав, и компактный список карточек
+               идут в одну колонку. */
+            .ppl-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0;
+            }
+            /* На планшете карточки идут по две в ряд. */
+            .byuro-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                margin-bottom: 24px;
+            }
+            .byuro-item {
+                border-radius: 10px;
+            }
+        }
+        @media (max-width: 575.98px) {
+            /* На телефоне карточки идут по одной — иначе макеты нечитаемы. */
+            .byuro-list {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+        }
 
     </style>
 </head>
@@ -110,20 +317,13 @@
                         <div class="col-auto mx-auto mx-xl-0 align-self-center">
                             <a class="p-2 m-1 rounded-circle text-decoration-none social-web-link vk" target="_blank"
                                href="https://vk.com/yabloko_21">VK</a>
-                            <a class="p-2 m-1 rounded-circle text-decoration-none social-web-link fb" target="_blank"
-                               href="https://www.facebook.com/applechuv">FB</a>
-                            <a class="p-2 m-1 rounded-circle text-decoration-none social-web-link tw" href="#">TW</a>
-                            <a class="p-2 m-1 rounded-circle text-decoration-none social-web-link ok" target="_blank"
-                               href="https://ok.ru/group/60766331601144">OK</a>
                             <a class="p-2 m-1 rounded-circle text-decoration-none social-web-link yt" target="_blank"
                                href="https://www.youtube.com/channel/UCD8px3XtcIk58okMhMiOYkA">YT</a>
-                            <a class="p-2 m-1 rounded-circle text-decoration-none social-web-link in" target="_blank"
-                               href="https://www.instagram.com/yabloko_21/">IN</a>
                             <a class="p-2 m-1 rounded-circle text-decoration-none social-web-link tg" target="_blank"
                                href="https://t.me/yabloko_21">TG</a>
                         </div>
                         <div class="col-12 col-xl-auto mx-auto mx-xl-0 align-self-center" style="height: 50px">
-                            <a href="#" class="text-decoration-none">
+                            <a href="index.html" class="text-decoration-none">
                                 <h2 class="text-white text-center" style="font-weight: bold">
                                     <img class="mb-4" src="img/yabloko_logo.png" width="30" height="30" alt=""/>
                                     Яблоко - Чувашия
@@ -164,10 +364,6 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!--<div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                                <button type="button" class="btn btn-primary">Save changes</button>
-                                            </div>-->
                                         </div>
                                     </div>
                                 </div>
@@ -189,22 +385,19 @@
                                 <div class="navbar-collapse collapse my-3 my-xl-0 my-xxl-0" id="navbarMain">
                                     <ul class="navbar-nav ms-auto me-auto justify-content-center">
                                         <li class="nav-item px-3">
-                                            <a class="nav-link" aria-current="page" href="petishion1.html">ПЕТИЦИИ</a>
+                                            <a class="nav-link" aria-current="page" href="petitions.html">ПЕТИЦИИ</a>
                                         </li>
                                         <li class="nav-item px-3">
-                                            <a class="nav-link" href="#">ПРОГРАММЫ</a>
+                                            <a class="nav-link" href="programs.html">ПРОГРАММЫ</a>
                                         </li>
                                         <li class="nav-item px-3">
                                             <a class="nav-link" href="#">ГРАЖДАНЕ</a>
                                         </li>
                                         <li class="nav-item px-3">
-                                            <a class="nav-link" href="index.html">НОВОСТИ</a>
-                                        </li>
-                                        <li class="nav-item px-3">
                                             <a class="nav-link" href="https://www.yabloko.ru/donate" target="_blank">ПОЖЕРТВОВАТЬ</a>
                                         </li>
                                         <li class="nav-item px-3">
-                                            <a class="nav-link" href="persons.html">
+                                            <a class="nav-link active" href="persons.html">
                                                 <nobr>О ПАРТИИ</nobr>
                                             </a>
                                         </li>
@@ -220,79 +413,253 @@
                 </div>
             </div>
         </header>
+
+        <!-- Шапка страницы. Портрет председателя больше не занимает
+             пол-экрана: сверху — название отделения и короткое пояснение,
+             ниже — компактная визитка в одну строку со ссылкой
+             на персональную страницу. -->
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-11 col-lg-12 col-xl-10 col-xxl-8 pt-3 pt-lg-4">
+                    <p class="org-kicker">Чувашское региональное отделение</p>
+                    <h1 class="org-title">О ПАРТИИ</h1>
+                    <p class="org-lead">
+                        «Яблоко» в Чувашии — это правозащитная работа, городские и экологические кампании,
+                        наблюдение за выборами. Ниже — руководящие органы регионального отделения
+                        и структура местных отделений.
+                    </p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-11 col-lg-12 col-xl-10 col-xxl-8 pt-4">
+                    <div class="org-chair">
+                        <img class="org-chair__photo" src="img/kandidat-arkadev.jpg"
+                             alt="Аркадьев Владислав Иванович">
+                        <div class="org-chair__text">
+                            <p class="org-chair__label">Председатель регионального отделения</p>
+                            <p class="org-chair__name">Аркадьев Владислав Иванович</p>
+                            <a class="org-chair__link" href="pers.html">О председателе →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="container col-lg-12 col-xl-10 col-xxl-8">
-        <div>
-            <p><big>Председатель</big></p>
-            <div class="list">
-                <p class="surname">
-                    <small>
-                        <a class="nav-link" href="pers.html" style="color: black;">
-                            <nobr>Аркадьев Владислав Иванович</nobr>
-                        </a>
-                    </small>
+    <div class="container-fluid">
+        <!-- Раскладка как в pers.html: слева узкая колонка со связью и донатом,
+             в центре — содержание. На мобильных колонка уходит вниз. -->
+        <div class="row justify-content-center pb-5 pt-4 pt-lg-5">
+            <div class="col-12 col-lg-3 col-xl-3 col-xxl-2 px-3 px-lg-4 px-xl-auto order-last order-lg-first">
+                <p class="text-dark fw-bold my-0">СВЯЗАТЬСЯ</p>
+                <div class="mt-1 mb-3">
+                    <a class="p-2 m-1 rounded-circle text-decoration-none social-web-link phone" data-bs-toggle="modal"
+                       data-bs-target="#phoneModal" href="#">
+                        <img class="" src="img/telephone-white.png" width="15" height="15" alt=""/>
+                    </a>
+                    <!-- Modal -->
+                    <div class="modal fade" id="phoneModal" tabindex="-1" aria-labelledby="phoneModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="phoneModalLabel">Связаться - номер телефона</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    +7 937 392 20 01
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="p-2 m-1 rounded-circle text-decoration-none social-web-link email" data-bs-toggle="modal"
+                       data-bs-target="#emailModal" href="#">
+                        <img class="" src="img/email-white.png" width="15" height="15" alt=""/>
+                    </a>
+                    <!-- Modal -->
+                    <div class="modal fade" id="emailModal" tabindex="-1" aria-labelledby="emailModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="emailModalLabel">Связаться - электронная почта</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    627164@rambler.ru
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-dark fw-bold">ПАРТИЯ ГРАЖДАН ЖИВЕТ И РАБОТАЕТ ЗА СЧЕТ СРЕДСТВ ГРАЖДАН. МЫ ОТЧИТЫВАЕМСЯ ЗА КАЖДЫЙ ВАШ РУБЛЬ.</p>
+                <p class="text-dark fw-bold">ПОДДЕРЖИТЕ НАСТОЯЩУЮ НЕЗАВИСИМУЮ ПОЛИТИКУ В ЧУВАШСКОЙ РЕСПУБЛИКЕ!</p>
+                <a href="https://www.yabloko.ru/donate" target="_blank"
+                   class="btn btn-success border-0 p-2 px-4 px-xl-5 text-decoration-none d-inline-block"
+                   style="font-size: 16px; font-weight: bold; color: #fff">ПОЖЕРТВОВАТЬ</a>
+            </div>
+
+            <div class="col-12 col-lg-7 col-xl-6 col-xxl-5 px-3">
+                <p class="text-dark mb-4">
+                    Руководящие органы Чувашского регионального отделения Российской объединённой демократической
+                    партии «Яблоко»: председатель, заместитель, бюро регионального отделения, контрольно-ревизионная
+                    комиссия, представитель в Федеральном Совете партии и структура местных отделений.
                 </p>
+
+                <!-- Заместитель председателя -->
+                <section class="ppl-section">
+                    <h2 class="ppl-title">Заместитель председателя</h2>
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">КМ</span>
+                        <div>
+                            <p class="ppl-name">Милюхин Кирилл Владимирович</p>
+                            <p class="ppl-role">Заместитель председателя, руководитель местного отделения в г. Чебоксары</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Бюро: карточки-макеты из карусели 2026 и состав в две колонки -->
+                <section class="ppl-section">
+                    <h2 class="ppl-title">Бюро регионального отделения</h2>
+                    <p class="ppl-lead">
+                        Постоянно действующий руководящий коллегиальный орган отделения: принимает тактические
+                        решения, координирует местные отделения, распоряжается бюджетом. Бюро, как и председатель,
+                        избирается раз в два года. Ниже — шесть карточек о его работе.
+                        Нажмите на карточку, чтобы открыть её в полном размере.
+                    </p>
+
+                    <div class="byuro-list">
+                        <a class="byuro-item" href="img/byuro/01-byuro.jpg" target="_blank" rel="noopener">
+                            <img src="img/byuro/01-byuro.jpg" alt="Что такое Бюро регионального отделения" loading="lazy" width="720" height="900">
+                        </a>
+                        <a class="byuro-item" href="img/byuro/02-politika.jpg" target="_blank" rel="noopener">
+                            <img src="img/byuro/02-politika.jpg" alt="Политическое руководство" loading="lazy" width="720" height="900">
+                        </a>
+                        <a class="byuro-item" href="img/byuro/03-vybory.jpg" target="_blank" rel="noopener">
+                            <img src="img/byuro/03-vybory.jpg" alt="Организация и участие в выборах" loading="lazy" width="720" height="900">
+                        </a>
+                        <a class="byuro-item" href="img/byuro/04-kadry.jpg" target="_blank" rel="noopener">
+                            <img src="img/byuro/04-kadry.jpg" alt="Кадровая и внутрипартийная работа" loading="lazy" width="720" height="900">
+                        </a>
+                        <a class="byuro-item" href="img/byuro/05-akcii.jpg" target="_blank" rel="noopener">
+                            <img src="img/byuro/05-akcii.jpg" alt="Общественно-политические акции" loading="lazy" width="720" height="900">
+                        </a>
+                        <a class="byuro-item" href="img/byuro/06-byudzhet.jpg" target="_blank" rel="noopener">
+                            <img src="img/byuro/06-byudzhet.jpg" alt="Хозяйственная и финансовая деятельность" loading="lazy" width="720" height="900">
+                        </a>
+                    </div>
+
+                    <h3 class="ppl-sub">Состав бюро · 5 человек</h3>
+                    <p class="ppl-role mb-3">Председатель и заместитель входят в бюро по должности.</p>
+                    <div class="ppl-grid">
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">АМ</span>
+                        <div>
+                            <p class="ppl-name">Аркадьев М. В.</p>
+                            <p class="ppl-role">Член бюро</p>
+                        </div>
+                    </div>
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">ВЕ</span>
+                        <div>
+                            <p class="ppl-name">Васильева Е. Н.</p>
+                            <p class="ppl-role">Член бюро</p>
+                        </div>
+                    </div>
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">КД</span>
+                        <div>
+                            <p class="ppl-name">Карпушин Д. В.</p>
+                            <p class="ppl-role">Член бюро</p>
+                        </div>
+                    </div>
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">ПА</span>
+                        <div>
+                            <p class="ppl-name">Питернов А. Ю.</p>
+                            <p class="ppl-role">Член бюро</p>
+                        </div>
+                    </div>
+                    <div class="ppl-row">
+                        <span class="ppl-avatar"><img src="img/kandidat-stenshin.jpg" alt="Стеньшин Виктор Васильевич" loading="lazy"></span>
+                        <div>
+                            <p class="ppl-name">Стеньшин В. В.</p>
+                            <p class="ppl-role">Член бюро, кандидат сельскохозяйственных наук</p>
+                        </div>
+                    </div>
+                    </div>
+                </section>
+
+                <!-- КРК -->
+                <section class="ppl-section">
+                    <h2 class="ppl-title">Контрольно-ревизионная комиссия</h2>
+
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">ГА</span>
+                        <div>
+                            <p class="ppl-name">Горохов Александр Викторович</p>
+                            <p class="ppl-role">Член комиссии</p>
+                        </div>
+                    </div>
+
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">ФД</span>
+                        <div>
+                            <p class="ppl-name">Фирсов Дмитрий Николаевич</p>
+                            <p class="ppl-role">Член комиссии, руководитель первичного отделения в г. Новочебоксарске</p>
+                        </div>
+                    </div>
+
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">ЯА</span>
+                        <div>
+                            <p class="ppl-name">Янгаров Алексей Николаевич</p>
+                            <p class="ppl-role">Член комиссии</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Федеральный Совет -->
+                <section class="ppl-section">
+                    <h2 class="ppl-title">Член Федерального Совета</h2>
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">КМ</span>
+                        <div>
+                            <p class="ppl-name">Милюхин Кирилл Владимирович</p>
+                            <p class="ppl-role">Член Федерального Совета партии «Яблоко»</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Местные отделения -->
+                <section class="ppl-section">
+                    <h2 class="ppl-title">Структура местных (первичных) отделений</h2>
+
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">ЧБ</span>
+                        <div>
+                            <p class="ppl-name">МО в г. Чебоксары</p>
+                            <p class="ppl-role">Руководитель — Милюхин Кирилл Владимирович</p>
+                        </div>
+                    </div>
+
+                    <div class="ppl-row">
+                        <span class="ppl-avatar">НЧ</span>
+                        <div>
+                            <p class="ppl-name">ПО в г. Новочебоксарске</p>
+                            <p class="ppl-role">Руководитель — Фирсов Дмитрий Николаевич</p>
+                        </div>
+                    </div>
+                </section>
+
+                <a class="program-back mt-4 d-inline-block" href="programs.html">← ПРОГРАММА КАМПАНИИ 2026</a>
             </div>
+
+            <div class="col-0 col-lg-0 col-xl-1 col-xxl-1"></div>
         </div>
-
-        <div>
-            <p><big>Заместитель председателя</big></p>
-            <div class="list">
-                <p><small>Милюхин Кирилл Владимирович</small></p>
-            </div>
-        </div>
-
-        <div>
-            <p><big>Бюро Регионального совета</big></p>
-            <div class="list">
-                <p><small>Аркадьев Михаил Владиславович</small></p>
-                <p><small>Питернов Алексей Юрьевич</small></p>
-                <p><small>Стеньшин Виктор Васильевич</small></p>
-            </div>
-        </div>
-
-        <div>
-            <p><big>В Региональный совет кроме членов Бюро входят</big></p>
-            <div class="list">
-                <p><small>Стеньшин Виктор Васильевич</small></p>
-                <p><small>Аркадьева Любовь Васильевна</small></p>
-                <p><small>Горохов Александр Викторович</small></p>
-            </div>
-        </div>
-
-        <div>
-            <p><big>Контрольно-ревизионная комиссия</big></p>
-            <div class="list">
-                <p><small>Васильева Елена Николаевна</small></p>
-                <p><small>Петров Александр Геннадьевич</small></p>
-                <p><small>Семенов Геннадий Германович</small></p>
-            </div>
-        </div>
-
-        <div>
-            <p><big>Член федерального совета</big></p>
-            <div class="list">
-                <p><small>Аркадьев Михаил Владиславович</small></p>
-            </div>
-        </div>
-
-
-        <p><big>Структура местных (первичных) отделений</big></p>
-
-        <table>
-            <tr class="chapter-row">
-                <th class="chapter-cell">МО в г. Чебоксары</th>
-                <th class="chapter-cell">Милюхин Кирилл Владимирович</th>
-            </tr>
-            <tr>
-                <td>ПО в г. Новочебоксарске</td>
-                <td>Фирсов Дмитрий Николаевич</td>
-            </tr>
-        </table>
-
     </div>
-
 
     <div>
         <footer id="container-fluid-2" class="container-fluid bg-black">
